@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="./
+style.css">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport"
+content="width=device-width,
+initial - scale=1 . 0">
+    <title>LINKORA | connect. create.
+Grow.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border -box;
+            font-family: Arial,
+sans-serif;
+        }
+        
+        body {
+            background: #101225;
+            color: #ffffff;
+        }
+
+        header {
+            display: flex;
+            justify-content:
+space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+            border-bottom: 1px solid
+#eee;
+        }
+
+        ,logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #5546e8;
+
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 22px;
+            font-size: 14px;
+
+        } 
+
+        .hero {
+            text-align: center;
+            padding: 120px 20px;
+            background:
+linear-gradient{ 135deg, #080d1c,
+#171b45,  #352078
+    color: #ffffff;
+}
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 22px;
+            color: #ffffff;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 620px;
+            margin: auto;
+            color: #c4b5fd;
+        }
+
+        .hero button {
+            margin-top: 30px;
+            padding: 32px;
+            border: none;
+            border-radius: 30px;
+            background: #151525;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background: #6d28d9;
+            transform: translateY
+        }
+
+        .section h2 {
+            font-size: 30px;
+            margin-botton: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2,
+        minmax(0, 1fr));
+           gap: 22px;
+           margin: 35px,
+           align-items: stretch;
+        }
+
+
+        .card {
+            background: #151525;
+            padding: 25px;
+            border: 1px solid #7045c6;
+            border-radius: 16px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY
+            
+        
+
+        .card {
+            width: 100%;
+            min-width: 0;
+        }
+
+        .card h3 {
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-size: 19px; 
+        }
+
+        .card p{
+            color: #b0b0c0;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .marketplace-card h3 {
+            color: #a78bfa !important;
+        }
+1
+        .creator-card h3 {
+            color: #60a5fa !important;
+        }
+
+        
+
+        .card {
+            .opportunities-card {
+                background: rgba(20, 30, 55,
+            0.35);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px
+        }
+
+        .card h3 {
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        footer {
+            background: #1f2937;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media {max-width: 600px} {
+            cards {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                margin: 0 7px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+       <div class="logo">LINKORA.</
+div>
+
+      <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Explore</a>
+    <a href="#about">About</a>
+    <a href="register.html" class="nav-button">Sign Up</a>
+    <a href="login.html" class="nav-button">Login</a>
+</nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Connect. Create. Grow.</h1>
+
+        <p>
+            Welcome to linkora - a
+platform where people
+            connect, discover
+opportunities, share ideas
+            and grow together.
+        </p>
+
+        <div class="hero-buttons">
+            <button
+        onclick="welcomeUser()"><a href="register.html" class="hero-btn primary-btn">
+    Get Started
+</a>
+            <button class="explore-btn"
+        onclick="document.getElementById('featu
+        res'). scrollingintoView({behaviour: 'smooth'
+        })">
+                 Explore More
+            </button>
+        </div>
+
+    
+
+    <section class="section"
+id="features">
+         <h2>Discover Linkora</h2>
+         <p>Everything you need to
+ connect and grow.</p>
+
+
+
+         <div class="cards">
+
+             <div class="community-card">
+                 <h3>Community</h3>
+                 <p>Connect,share,and grow together.
+                </p>
+             </div>
+
+             <div class="marketplace-card">
+                 <h3>Marketplace</h3>
+                 <p>Buy,sell,and discover amazing products.</p>
+             </div>
+
+             
+             </div>
+
+             <div class="creator-card">
+                <h3>Creator-Space</h3>
+                <p>"Create,showcase,and grow your talent.
+                </p>
+             </div>
+
+        </div>
+    </section>
+
+    </section class="section"
+id="about">
+        <h2>Why Linkora?</h2>
+        </p>
+            We believe everyone
+deserves a place to connect,
+            create opportunities and 
+grow beyond boundaries. 
+        </p>
+    </section>
+
+    <footer>
+        <p>@ 2026 LINKORA. All rights 
+reserved.</p>
+        <p>Connect. Create. Grow.</p>
+    </footer> 
+
+    <script>
+        function welcomeUser() {
+            alert("Welcome to Linkora!
+Your journey starts here.");
+        }
+    </script>
+
+</body>
+</html>

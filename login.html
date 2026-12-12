@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | LINKORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+    <main class="login-card">
+
+        <a href="index.html" class="login-logo">LINKORA<span>.</span></a>
+
+        <div class="login-heading">
+            <h2>Welcome Back</h2>
+            <p>Connect. Create. Grow.</p>
+        </div>
+
+        <form id="loginForm" class="login-form">
+
+            <div class="login-field">
+                <label for="loginEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <div class="login-field">
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="loginButton">
+                Login to LINKORA
+            </button>
+
+        </form>
+
+        <p class="login-signup">
+            Don't have an account?
+            <a href="register.html">Create Account</a>
+        </p>
+
+        <a href="index.html" class="login-home">
+            ← Back to Home
+        </a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

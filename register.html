@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join LINKORA</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .signup-container {
+            max-width: 450px;
+            margin: 70px auto;
+            padding: 35px;
+            background: #14213b;
+            border: 1px solid #263b62;
+            border-radius: 15px;
+        }
+
+        .signup-container h1 {
+            text-align: center;
+            color: #a99aff;
+            margin-bottom: 10px;
+        }
+
+        .signup-container p {
+            text-align: center;
+            color: #c0c9dc;
+            margin-bottom: 25px;
+        }
+
+        .signup-container input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 17px;
+            background: #080d1c;
+            border: 1px solid #35466a;
+            border-radius: 7px;
+            color: white;
+        }
+
+        .signup-container button {
+            width: 100%;
+            padding: 13px;
+            background: #684cff;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .signup-container a {
+            color: #a99aff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LINKORA.</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Explore</a>
+    </nav>
+</header>
+
+<div class="signup-container">
+
+    <h1>Join LINKORA</h1>
+
+    <p>Create your account and start growing.</p>
+
+    
+<form id="signupForm">
+
+    <input type="text" id="fullName"
+        placeholder="Full Name" required>
+
+    <input type="email" id="email"
+        placeholder="Email Address" required>
+
+    <input type="password" id="password"
+        placeholder="Create Password" required minlength="8">
+
+    <input type="password" id="confirmPassword"
+        placeholder="Confirm Password" required minlength="8">
+
+    <button type="submit" id="signupButton">
+        Create Account
+    </button>
+
+</form> 
+
+
+    <p style="margin-top:20px;">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

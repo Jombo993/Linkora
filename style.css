@@ -1,0 +1,911 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080d1c;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #10182b;
+    border-bottom: 1px solid #263250;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: #8069ff;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #dce3f5;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #a99aff;
+}
+
+.nav-button {
+    background: #6046ed;
+    color: white;
+    padding: 9px 18px;
+    border-radius: 8px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(
+        135deg,
+        #101a35,
+        #21145a,
+        #080d1c
+    );
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    color: #c5cce0;
+    font-size: 17px;
+}
+
+.hero-buttons {
+    margin-top: 28px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin: 8px;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.primary-btn {
+    background: #684cff;
+    color: white;
+}
+
+.secondary-btn {
+    border: 1px solid #8069ff;
+    color: white;
+}
+
+/* FEATURES */
+
+.section {
+    padding: 65px 8%;
+}
+
+#features h2,
+#about h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+#features > p {
+    color: #aab5ce;
+    margin-bottom: 30px;
+}
+
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 35px 0;
+}
+
+.community-card,
+.marketplace-card,
+.creator-card {
+    background: #142746;
+}
+.opportunities-card {
+    padding: 30px;
+    border: 1px solid #263b62;
+    border-radius: 14px;
+    background: #14213b;
+    transition: 0.3s;
+}
+
+.community-card:hover,
+.marketplace-card:hover,
+.creator-card:hover,
+.opportunities-card:hover {
+    transform: translateY(-5px);
+    border-color: #8069ff;
+}
+
+.community-card h3,
+.marketplace-card h3,
+.creator-card h3,
+.opportunities-card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.community-card p,
+.marketplace-card p,
+.creator-card p,
+.opportunities-card p {
+    color: #c0c9dc;
+}
+
+.marketplace-card {
+    background: #211b45;
+}
+
+.creator-card {
+    background: #142b4a;
+}
+
+.opportunities-card {
+    background: #211b43;
+}
+
+.opportunities-card h3 {
+    color: #b69aff;
+}
+
+
+/* ABOUT */
+
+#about {
+    background: #10182b;
+}
+
+#about h2 {
+    margin-bottom: 18px;
+}
+
+#about p {
+    color: #c0c9dc;
+    margin-bottom: 15px;
+}
+
+#about h3 {
+    margin-top: 25px;
+    color: #a99aff;
+    font-size: 24px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080d1c;
+    color: #8996b1;
+    border-top: 1px solid #263250;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .creator-card {
+        grid-column: auto;
+    }
+
+    .section {
+        padding: 45px 6%;
+    }
+}
+
+/* LINKORA PREMIUM LOGIN PAGE */
+
+.login-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    background:
+        radial-gradient(circle at top left, #30206b, transparent 45%),
+        radial-gradient(circle at bottom right, #21134d, transparent 45%),
+        #080d20;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 45px 35px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 22px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+.login-logo {
+    display: block;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+    text-decoration: none;
+    margin-bottom: 35px;
+}
+
+.login-logo span {
+    color: #9475ff;
+}
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-heading h2 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+.login-heading p {
+    color: #aaa9c4;
+    font-size: 14px;
+}
+
+.login-field {
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2defb;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    border: 1px solid #393458;
+    border-radius: 10px;
+    outline: none;
+    background: #11172d;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.login-field input:focus {
+    border-color: #9475ff;
+    box-shadow: 0 0 0 3px rgba(148,117,255,0.15);
+}
+
+.login-field input::placeholder {
+    color: #77768e;
+}
+
+.login-form button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7553ed, #a05bff);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(117,83,237,0.35);
+}
+
+.login-signup {
+    text-align: center;
+    margin-top: 28px;
+    color: #aaa9c4;
+    font-size: 14px;
+}
+
+.login-signup a,
+.login-home {
+    color: #a68aff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-signup a:hover,
+.login-home:hover {
+    color: #ffffff;
+}
+
+.login-home {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 35px 22px;
+    }
+}
+
+/* LINKORA DASHBOARD */
+
+.dashboard-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #080d20;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #10172e;
+    border-bottom: 1px solid #292344;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.dashboard-header h1 span {
+    color: #9475ff;
+}
+
+#logoutButton {
+    padding: 11px 22px;
+    border: 1px solid #9475ff;
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.dashboard-main {
+    width: 86%;
+    max-width: 1200px;
+    margin: 55px auto;
+}
+
+.welcome-section {
+    margin-bottom: 40px;
+}
+
+.welcome-section h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    color: #aaa9c4;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.dashboard-card {
+    padding: 32px;
+    min-height: 175px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #141b35;
+}
+
+.dashboard-card h3 {
+    font-size: 23px;
+}
+
+.dashboard-card p {
+    color: #b5b4ca;
+    line-height: 1.7;
+}
+
+.dashboard-card button {
+    margin-top: 12px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #7957ed;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.marketplace-card {
+    background: #211b43;
+}
+
+.creator-card {
+    background: #142746;
+}
+}
+
+@media (max-width: 650px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .creator-card {
+        grid-column: auto;
+    }
+
+    .welcome-section h2 {
+        font-size: 27px;
+    }
+}
+
+/* OPPORTUNITIES CARD */
+
+.opportunities-card {
+    background: #211b43;
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.opportunities-card h3 {
+    color: #b69aff;
+}
+/* EQUAL HEIGHT LINKORA CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 1100px;
+    gap: 25px;
+    margin: 35px auto;
+    align-items: stretch;
+    box-sizing: border-box;
+}
+/* LINKORA CARD DESIGN */
+
+.community-card,
+.marketplace-card,
+.creator-card,
+.opportunities-card {
+    border-radius: 20px !important;
+    padding: 30px;
+    min-height: 170px;
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.community-card:hover,
+.marketplace-card:hover,
+.creator-card:hover,
+.opportunities-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* PREMIUM LINKORA DASHBOARD UPGRADE */
+
+.dashboard-main {
+    max-width: 1200px;
+    margin: 55px auto;
+}
+
+.welcome-section {
+    padding: 30px;
+    margin-bottom: 35px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #171d3b, #292052);
+    border: 1px solid #39305f;
+}
+
+.welcome-section h2 {
+    color: #ffffff;
+    font-size: 34px;
+}
+
+.welcome-section p {
+    color: #c0bddb;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+    padding: 30px;
+    border-radius: 22px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.dashboard-card.community-card {
+    background: #14213b;
+}
+
+.dashboard-card.marketplace-card {
+    background: #211b45;
+}
+
+.dashboard-card.creator-card {
+    background: #142b4a;
+}
+
+.dashboard-card.opportunities-card {
+    background: #211b43;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard-card h3 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-top: 0;
+}
+
+.dashboard-card p {
+    color: #c0c9dc;
+    line-height: 1.7;
+}
+
+.dashboard-card button {
+    align-self: flex-start;
+    border-radius: 10px;
+    background: #7957ed;
+    transition: background 0.3s ease;
+}
+
+.dashboard-card button:hover {
+    background: #9475ff;
+}
+
+#logoutButton {
+    transition: background 0.3s ease;
+}
+
+#logoutButton:hover {
+    background: #7957ed;
+}
+
+@media (max-width: 650px) {
+    .dashboard-main {
+        width: 90%;
+        margin: 35px auto;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h2 {
+        font-size: 27px;
+    }
+}
+
+/* LINKORA DASHBOARD ANIMATIONS */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-card {
+    animation: cardEntrance 0.8s ease both;
+}
+
+.dashboard-card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.dashboard-card:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.dashboard-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.dashboard-card:nth-child(4) {
+    animation-delay: 0.55s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-9px) scale(1.02);
+    box-shadow: 0 16px 35px rgba(121, 87, 237, 0.25);
+}
+
+.dashboard-card button {
+    transition: all 0.3s ease;
+}
+
+.dashboard-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(121, 87, 237, 0.35);
+}
+
+/* LINKORA FLOATING CARD ANIMATION */
+
+@keyframes linkoraFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+.dashboard-card {
+    animation: cardEntrance 0.8s ease both,
+               linkoraFloat 4s ease-in-out infinite;
+}
+
+/* Different floating timing */
+.dashboard-card:nth-child(1) {
+    animation-delay: 0.1s, 0s;
+}
+
+.dashboard-card:nth-child(2) {
+    animation-delay: 0.25s, 0.5s;
+}
+
+.dashboard-card:nth-child(3) {
+    animation-delay: 0.4s, 1s;
+}
+
+.dashboard-card:nth-child(4) {
+    animation-delay: 0.55s, 1.5s;
+}
+
+/* PURPLE GLOW ON HOVER */
+
+.dashboard-card:hover {
+    border-color: #9475ff;
+    box-shadow: 0 15px 35px rgba(121, 87, 237, 0.3);
+}
+
+/* SMOOTH BUTTON MOVEMENT */
+
+.dashboard-card button {
+    transition: all 0.3s ease;
+}
+
+.dashboard-card button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(121, 87, 237, 0.4);
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-card {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* LINKORA COMMUNITY PAGE */
+
+.community-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #080d20;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.community-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #10172e;
+    border-bottom: 1px solid #292344;
+}
+
+.community-header h1 {
+    letter-spacing: 2px;
+    font-size: 27px;
+}
+
+.community-header h1 span {
+    color: #9475ff;
+}
+
+.community-header a {
+    color: white;
+    text-decoration: none;
+    background: #7957ed;
+    padding: 11px 18px;
+    border-radius: 9px;
+}
+
+.community-main {
+    width: 88%;
+    max-width: 1000px;
+    margin: 45px auto;
+}
+
+.community-welcome {
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #171d3b, #292052);
+    margin-bottom: 30px;
+}
+
+.community-welcome p {
+    color: #c0bddb;
+}
+
+.post-composer,
+.community-post {
+    background: #141b35;
+    border: 1px solid #29365a;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.post-composer textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 15px;
+    box-sizing: border-box;
+    background: #080d20;
+    color: white;
+    border: 1px solid #39446b;
+    border-radius: 12px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+
+.post-composer button,
+.like-button {
+    background: #7957ed;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.community-post {
+    animation: cardEntrance 0.6s ease both;
+}
+
+.community-post p {
+    color: #c0c9dc;
+    line-height: 1.7;
+}
+
+.like-button:hover,
+.post-composer button:hover {
+    background: #9475ff;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+    .community-main {
+        width: 90%;
+    }
+
+    .community-header {
+        padding: 18px 5%;
+    }
+}
+
+/* LINKORA COMMUNITY BUTTONS */
+
+.community-post button {
+    border: none;
+    padding: 11px 20px;
+    border-radius: 10px;
+    background: #5546e8;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.community-post button:hover {
+    background: #4032c9;
+    transform: translateY(-2px);
+}
+
+.community-post input {
+    padding: 12px 14px;
+    border: 1px solid #dce0eb;
+    border-radius: 10px;
+    outline: none;
+    margin: 10px 8px 10px 0;
+}
+
+.community-post input:focus {
+    border-color: #5546e8;
+}

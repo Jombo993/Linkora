@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community | LINKORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="community-page">
+
+<header class="community-header">
+    <h1>LINKORA<span>.</span></h1>
+    <a href="dashboard.html">Back to Dashboard</a>
+</header>
+
+<main class="community-main">
+
+    <section class="community-welcome">
+        <h2>Welcome to the Community</h2>
+        <p>Connect, share ideas and grow together.</p>
+    </section>
+
+    <section class="post-composer">
+        <h3>Share something with the community</h3>
+
+        <textarea id="postInput"
+        placeholder="What's on your mind?"></textarea>
+
+        <button id="postButton">Publish Post</button>
+    </section>
+
+    <section class="feed-section">
+        <h2>Community Feed</h2>
+        <div id="postFeed"></div>
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+<script>
+const postInput = document.getElementById("postInput");
+const postButton = document.getElementById("postButton");
+const postFeed = document.getElementById("postFeed");
+
+async function loadPosts() {
+    const { data, error } = await supabaseClient
+        .from("posts")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Loading posts failed:", error.message);
+        return;
+    }
+
+    postFeed.replaceChildren();
+
+    for (const item of data) {
+        const post = document.createElement("article");
+        post.className = "community-post";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Community Member";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = item.content;
+
+        post.appendChild(heading);
+        post.appendChild(paragraph);
+
+        const likeButton = document.createElement("button");
+        likeButton.className = "like-button";
+
+        const commentInput = document.createElement("input");
+        commentInput.placeholder = "Write a comment...";
+
+        const commentButton = document.createElement("button");
+        commentButton.textContent = "Comment";
+
+        const commentList = document.createElement("div");
+
+        const { data: userData } = await supabaseClient.auth.getUser();
+        const user = userData?.user;
+
+        const { data: likes } = await supabaseClient
+            .from("likes")
+            .select("id")
+            .eq("post_id", item.id);
+
+        const { data: myLike } = user
+            ? await supabaseClient
+                .from("likes")
+                .select("id")
+                .eq("post_id", item.id)
+                .eq("user_id", user.id)
+                .maybeSingle()
+            : { data: null };
+
+        let liked = !!myLike;
+
+        function updateLikeButton() {
+            likeButton.textContent =
+                (liked ? "♥ Liked" : "♡ Like") +
+                " (" + (likes?.length || 0) + ")";
+        }
+
+        updateLikeButton();
+
+        likeButton.addEventListener("click", async function() {
+            if (!user) {
+                alert("Please log in to like posts.");
+                return;
+            }
+
+            const result = liked
+                ? await supabaseClient.from("likes")
+                    .delete()
+                    .eq("post_id", item.id)
+                    .eq("user_id", user.id)
+                : await supabaseClient.from("likes")
+                    .insert({
+                        post_id: item.id,
+                        user_id: user.id
+                    });
+
+            if (result.error) {
+                alert(result.error.message);
+                return;
+            }
+
+            await loadPosts();
+        });
+
+        const { data: comments } = await supabaseClient
+            .from("comments")
+            .select("*")
+            .eq("post_id", item.id)
+            .order("created_at");
+
+        if (comments) {
+            comments.forEach(comment => {
+                const line = document.createElement("p");
+                line.textContent = comment.content;
+                commentList.appendChild(line);
+            });
+        }
+
+        commentButton.addEventListener("click", async function() {
+            const message = commentInput.value.trim();
+
+            if (!user) {
+                alert("Please log in to comment.");
+                return;
+            }
+
+            if (!message) return;
+
+            const { error } = await supabaseClient
+                .from("comments")
+                .insert({
+                    post_id: item.id,
+                    user_id: user.id,
+                    content: message
+                });
+
+            if (error) {
+                alert(error.message);
+                return;
+            }
+
+            await loadPosts();
+        });
+
+        post.appendChild(likeButton);
+        post.appendChild(commentList);
+        post.appendChild(commentInput);
+        post.appendChild(commentButton);
+
+        postFeed.appendChild(post);
+    }
+}
+
+postButton.addEventListener("click", async function() {
+    const message = postInput.value.trim();
+
+    if (!message) {
+        alert("Please write something before publishing.");
+        return;
+    }
+
+    const { data: userData } = await supabaseClient.auth.getUser();
+    const user = userData?.user;
+
+    if (!user) {
+        alert("Please log in before publishing.");
+        return;
+    }
+
+    postButton.disabled = true;
+
+    try {
+        const { error } = await supabaseClient
+            .from("posts")
+            .insert({
+                user_id: user.id,
+                content: message
+            });
+
+        if (error) throw error;
+
+        postInput.value = "";
+        await loadPosts();
+
+    } catch (error) {
+        alert("Post failed: " + error.message);
+    } finally {
+        postButton.disabled = false;
+    }
+});
+
+loadPosts();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | LINKORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <header class="dashboard-header">
+        <h1>LINKORA<span>.</span></h1>
+        <button id="logoutButton">Logout</button>
+    </header>
+
+    <main class="dashboard-main">
+
+        <section class="welcome-section">
+            <h2>Welcome to LINKORA!</h2>
+            <p>Your space to connect, create and grow.</p>
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card community-card">
+                <h3>Community</h3>
+                <p>Connect with people, share ideas and build meaningful relationships.</p>
+                <button onclick="window.location.href='community.html'">
+    Explore Community
+</button>
+            </div>
+
+            <div class="dashboard-card marketplace-card">
+                <h3>Marketplace</h3>
+                <p>Discover products, services and opportunities.</p>
+                <button>Explore Marketplace</button>
+            </div>
+
+            <div class="dashboard-card creator-card">
+                <h3>Creator Space</h3>
+                <p>Showcase your talent, share your ideas and grow your audience.</p>
+                <button>Enter Creator Space</button>
+            </div>
+
+            <div class="dashboard-card opportunities-card">
+                <h3>Opportunities</h3>
+                <p>Discover jobs, internships, scholarships and learning opportunities.</p>
+                <button>Explore Opportunities</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
