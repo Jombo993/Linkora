@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Profile | LINKORA</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080f25;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .profile-container {
+            background: #111c38;
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid #26365e;
+        }
+
+        .logo {
+            color: #8b7cff;
+            font-size: 25px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aab4ce;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 17px 0 8px;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #34456e;
+            border-radius: 8px;
+            background: #0b1530;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #8b7cff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: #725cf5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #6048e8;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #b9b2ff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-container">
+        <div class="logo">LINKORA</div>
+
+        <h2>Create Your Profile</h2>
+        <p class="subtitle">
+            Tell the Linkora community a little about yourself.
+        </p>
+
+        <form id="profileForm">
+
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                placeholder="Choose a username"
+                required
+            >
+
+            <label for="fullName">Full Name</label>
+            <input
+                type="text"
+                id="fullName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="avatar">Profile Picture URL (Optional)</label>
+            <input
+                type="url"
+                id="avatar"
+                placeholder="Paste an image URL"
+            >
+
+            <label for="bio">About You</label>
+            <textarea
+                id="bio"
+                placeholder="Tell people about yourself..."
+            ></textarea>
+
+            <button type="submit">Complete Profile</button>
+
+            <p id="message"></p>
+
+        </form>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
